@@ -5,9 +5,12 @@ Minimal FastAPI MVP for an AI orchestration backend.
 ## Features
 
 - `POST /execute`
-- Hardcoded routing:
-  - prompts shorter than 100 characters use `cheap_model`
-  - prompts 100 characters or longer use `strong_model`
+- Heuristic task analysis:
+  - search-related prompts map to `search_required`
+  - code-related prompts map to `code`
+  - prompts longer than 200 characters map to `complex_reasoning`
+  - everything else maps to `simple_qa`
+- Provider selection via a scoring-based decision engine
 - Mock provider response generation
 
 ## Run

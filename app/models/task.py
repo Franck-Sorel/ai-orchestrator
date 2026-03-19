@@ -6,5 +6,6 @@ class ExecuteRequest(BaseModel):
 
 
 class ExecuteResponse(BaseModel):
+    task_type: str
     provider: str
     response: str
