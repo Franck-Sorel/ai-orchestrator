@@ -42,5 +42,8 @@ def test_execute_classifies_search_required() -> None:
     assert response.json() == {
         "task_type": "search_required",
         "provider": "cheap_model",
-        "response": f"[cheap_model] {prompt}",
+        "response": (
+            f"[cheap_model] {prompt}\n\n"
+            f"Context:\n[SEARCH RESULTS for '{prompt}']"
+        ),
     }
